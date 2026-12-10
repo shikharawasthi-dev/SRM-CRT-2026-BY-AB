@@ -50,5 +50,176 @@ class Solution {
     }
 }
 
+Question == 3
+Maximum Subrray  === 53
+..........brute forse ................
 
-better Approch
+
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int maxSum = Integer.MIN_VALUE;
+        for(int i=0;i<nums.length;i++){
+            int sum = 0;
+            for(int j = i;j<nums.length;j++){
+                sum += nums[j];
+                maxSum = Math.max(maxSum,sum);
+            }
+        }
+        return maxSum;
+        
+    }
+}
+
+.......optimal Approach ............
+
+class Solution {
+    public int maxSubArray(int[] nums) {
+        int maxSum = Integer.MIN_VALUE;
+        int sum = 0;
+        for (int i = 0; i < nums.length; i++) {
+            sum += nums[i];
+
+            if (sum > maxSum) {
+                maxSum = sum;
+            }
+            if (sum < 0) {
+                sum = 0;
+            }
+        }
+        return maxSum;
+
+    }
+}
+
+QUESTION 4........
+.............MAJORITY ELEMENT PRBLM 169...............
+..............BRUTE FORCE..................
+
+
+class Solution {
+    public int majorityElement(int[] nums) {
+        int n = nums.length / 2;
+
+        for (int i = 0; i < nums.length; i++) {
+            int count = 0;
+            for (int j = 0; j < nums.length; j++) {
+                if (nums[i] == nums[j]) {
+                    count++;
+                }
+            }
+            if (count > n) {
+                return nums[i];
+            }
+        }
+        return -1;
+    }
+}
+
+..............OPTIMAL WAY..................
+
+
+class Solution {
+    public int majorityElement(int[] nums) {
+        Arrays.sort(nums);
+        int n = nums.length;
+        return nums[n / 2];
+
+    }
+}
+
+..... Another WAY............
+......Using BoyerAlgorithm.............
+class Solution {
+    public int majorityElement(int[] nums) {
+        // Moore Booyer Voting Algo 
+        int candidate = 0;
+        int vote = 0;
+        for (int i = 0; i < nums.length; i++) {
+            if (vote == 0) {
+                candidate = nums[i];
+
+            }
+            if (candidate == nums[i]) {
+                vote++;
+            } else {
+                vote--;
+            }
+        }
+        return candidate;
+
+    }
+}
+QUESTION 5..........
+..........MISSING NUMBER .............268 
+
+..........Better Approach .............
+
+
+class Solution {
+    public int majorityElement(int[] nums) {
+        // Moore Booyer Voting Algo 
+        int candidate = 0;
+        int vote = 0;
+        for (int i = 0; i < nums.length; i++) {
+            if (vote == 0) {
+                candidate = nums[i];
+
+            }
+            if (candidate == nums[i]) {
+                vote++;
+            } else {
+                vote--;
+            }
+        }
+        return candidate;
+
+    }
+}
+
+QUESTIN ======  6
+.......... TRAPING RAIN PROBLEM ..............42
+
+........OPTIMAL APPROACH ...............
+
+class Solution {
+    public int trap(int[] height) {
+
+        int n = height.length;
+
+        int[] prefix = new int[n];
+        int[] suffix = new int[n];
+
+        prefix[0] = height[0];
+
+        for (int i = 1; i < n; i++) {
+            prefix[i] = Math.max(prefix[i - 1], height[i]);
+        }
+
+        suffix[n - 1] = height[n - 1];
+
+        for (int i = n - 2; i >= 0; i--) {
+            suffix[i] = Math.max(suffix[i + 1], height[i]);
+        }
+
+        int water = 0;
+
+        for (int i = 0; i < n; i++) {
+            water += Math.min(prefix[i], suffix[i]) - height[i];
+        }
+
+        return water;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
