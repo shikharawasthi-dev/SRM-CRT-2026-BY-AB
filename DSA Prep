@@ -352,6 +352,27 @@ class Solution {
 }
 
 
+160. Intersection of Two Linked Lists......
+
+
+
+public class Solution {
+    public ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+        ListNode modi = headA;
+        ListNode rahul = headB;
+        while (modi != rahul) {
+            modi = modi == null ? modi = headB : modi.next;
+            rahul = rahul == null ? rahul = headA : rahul.next;
+        }
+        return modi;
+
+    }
+}
+
+
+
+
+
 
 
 
