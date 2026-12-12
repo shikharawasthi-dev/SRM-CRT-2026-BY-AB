@@ -497,6 +497,57 @@ class Solution {
 }
 
 
+..... Stack ..........
+
+20..... valid paranthesis 
+
+
+
+class Solution {
+    public boolean isValid(String s) {
+        Deque<Character> st = new ArrayDeque<>();
+        for (char ch : s.toCharArray()) {
+            // if this is open bracket 
+            if (ch == '(' || ch == '[' || ch == '{') {
+                st.push(ch);
+            } else {
+                // if ch is closing bracket 
+                // we are going to check  stack is empty or not 
+                if (st.isEmpty()) {
+                    return false;
+                }
+                // no match 
+                if (ch == ')' && st.peek() != '(') {
+                    return false;
+                    // no match 
+                } else if (ch == ']' && st.peek() != '[') {
+                    return false;
+                    // no match 
+                } else if (ch == '}' && st.peek() != '{') {
+                    return false;
+                } else {
+                    // match kar rhe to cancel karo 
+                    st.pop();
+                }
+
+            }
+        }
+        // if stack is empty , then true  othervise false 
+        if (st.isEmpty()) {
+            return true;
+        } else {
+            return false;
+        }
+
+    }
+
+}
+
+
+
+
+
+
 
 
 
