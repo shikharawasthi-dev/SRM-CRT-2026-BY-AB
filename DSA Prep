@@ -716,6 +716,44 @@ class Solution {
 }
 
 
+tribonnachi series ...........
+
+
+
+class Solution {
+    public int tribonacci(int n) {
+        if(n == 0){
+            return 0;
+        }
+        if(n==1){
+            return 1;
+        }
+        if(n==2){
+            return 1;
+
+        }
+        return tribonacci (n-1)+tribonacci(n-2)+tribonacci(n-3);
+        
+    }
+}
+
+
+746. Min Cost Climbing Stairs..................
+
+class Solution {
+    public int minCostClimbingStairs(int[] cost) {
+        return Math.min(solve(cost, 0), solve(cost, 1));
+    }
+
+    public int solve(int[] cost, int i) {
+
+        if (i >= cost.length)  return 0;
+        int oneStep = solve(cost, i + 1);
+        int twoStep = solve(cost, i + 2);
+
+        return cost[i] + Math.min(oneStep, twoStep);
+    }
+}
 
 
 
