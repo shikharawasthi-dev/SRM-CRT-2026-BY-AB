@@ -691,6 +691,34 @@ class Solution {
 
 
 
+recursion .........................
+
+
+Ways to Tile the Floor
+.........
+
+
+
+class Solution {
+    public int countWays(int n, int m) {
+        // code here
+        // base case 
+        if(n<m){
+            return 1;
+        }
+        if(n==m){
+            return 2;
+        }
+      int hori = countWays(n-1,m);
+      int ver = countWays(n-m,m);
+      return hori+ver;
+    }
+}
+
+
+
+
+
 
 
 
