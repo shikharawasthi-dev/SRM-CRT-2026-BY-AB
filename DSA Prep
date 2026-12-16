@@ -778,6 +778,8 @@ class Solution {
     }
 }
 
+78. subset problem...............
+
 
 class Solution {
     public List<List<Integer>> subsets(int[] nums) {
@@ -787,9 +789,7 @@ class Solution {
         solve(0, nums, temp, ans);
 
         return ans;
-    }
-
-78. subset problem 
+    } 
 
     public void solve(int index, int[] nums,
                       List<Integer> temp,
@@ -809,6 +809,7 @@ class Solution {
         solve(index + 1, nums, temp, ans);
     }
 }
+
 
 
 
